@@ -1,0 +1,27 @@
+{
+  "training_worlds": 24,
+  "holdout_worlds": 24,
+  "window_ticks": 50,
+  "followup_ticks": 50,
+  "expected_events_by_window": [
+    92.75,
+    9.708333333333334,
+    13.166666666666666,
+    14,
+    23.875,
+    24,
+    19.916666666666668,
+    19.125,
+    19.083333333333332
+  ],
+  "eligible_births": 7265,
+  "changed_births": 7216,
+  "surviving_descendant_lines": 5777,
+  "persistent_trait_origins": 5734,
+  "predicted_mean_total": 235.625,
+  "observed_mean_total": 238.91666666666666,
+  "observed_sd": 16.258554047335974,
+  "poisson_model_sd": 15.350081433008752,
+  "constant_window_mae": 14.631430041152264,
+  "age_specific_window_mae": 4.327932098765432
+}
