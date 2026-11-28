@@ -425,3 +425,7 @@ See [integration and test results](docs/INTEGRATION_STATUS.md),
 Actual Unity test reports and runtime imagery, if produced, are distinguished from mockups.
 The optional [camera recording workflow](tools/capture/README.md) produces real Unity
 frames with measured-state captions. It excludes the IMGUI panel and adds no beating.
+
+## Emergent ecology research
+
+The [design](docs/research/EMERGENT_ECOLOGY_DESIGN.md), [sprint backlog](docs/research/EMERGENT_ECOLOGY_BACKLOG.md), and [first paired pilot](docs/research/EMERGENT_ECOLOGY_SPRINT_1.md) describe the progression from a headless evolving cell population to an interactive Unity microscope.
