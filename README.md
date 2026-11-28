@@ -429,3 +429,5 @@ frames with measured-state captions. It excludes the IMGUI panel and adds no bea
 ## Emergent ecology research
 
 The [design](docs/research/EMERGENT_ECOLOGY_DESIGN.md), [sprint backlog](docs/research/EMERGENT_ECOLOGY_BACKLOG.md), and [first paired pilot](docs/research/EMERGENT_ECOLOGY_SPRINT_1.md) describe the progression from a headless evolving cell population to an interactive Unity microscope.
+
+The [deep-time lineage experiment](experiments/deep-time-v1/README.md) runs billion-year scenarios with configurable generation and turnover rates and accepts founder traits from ecology replay frames.
