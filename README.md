@@ -425,3 +425,13 @@ See [integration and test results](docs/INTEGRATION_STATUS.md),
 Actual Unity test reports and runtime imagery, if produced, are distinguished from mockups.
 The optional [camera recording workflow](tools/capture/README.md) produces real Unity
 frames with measured-state captions. It excludes the IMGUI panel and adds no beating.
+
+## Emergent ecology research
+
+The [design](docs/research/EMERGENT_ECOLOGY_DESIGN.md), [sprint backlog](docs/research/EMERGENT_ECOLOGY_BACKLOG.md), and [first paired pilot](docs/research/EMERGENT_ECOLOGY_SPRINT_1.md) describe the progression from a headless evolving cell population to an interactive Unity microscope.
+
+The [deep-time lineage experiment](experiments/deep-time-v1/README.md) runs billion-year scenarios with configurable generation and turnover rates and accepts founder traits from ecology replay frames.
+
+The [digital pathway experiment](experiments/deep-time-pathways/README.md) tests inherited functional change through duplication, deletion, and rewiring, with fixed-length and neutral controls.
+
+The [learning-agent run](experiments/deep-time-pathways/README.md#individual-learning-and-evolutionary-competition) couples individual foraging decisions and learned preferences to differential lineage replacement.

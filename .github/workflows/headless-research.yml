@@ -5,6 +5,7 @@ on:
       - feat/substance-ontology
     paths:
       - 'Assets/CellsDemo/Scripts/Experiments/**'
+      - 'Assets/CellsDemo/Scripts/Automata/**'
       - 'Assets/CellsDemo/Scripts/Physiology/PlanarDragBalance.cs'
       - 'Tests/Headless/**'
       - 'tools/capture/analyze_membrane_assay.py'
@@ -14,6 +15,7 @@ on:
   pull_request:
     paths:
       - 'Assets/CellsDemo/Scripts/Experiments/**'
+      - 'Assets/CellsDemo/Scripts/Automata/**'
       - 'Assets/CellsDemo/Scripts/Physiology/PlanarDragBalance.cs'
       - 'Tests/Headless/**'
       - '.github/workflows/headless-research.yml'
@@ -36,6 +38,16 @@ jobs:
         run: dotnet build Tests/Headless/Cells.HeadlessChecks.csproj --configuration Release
       - name: Run deterministic research invariants
         run: dotnet run --project Tests/Headless/Cells.HeadlessChecks.csproj --configuration Release --no-build
+
+      - name: Verify paired ecology export reproducibility
+        run: |
+          first=$(mktemp -d)
+          repeat=$(mktemp -d)
+          for directory in "$first" "$repeat"; do
+            dotnet run --project Tests/Headless/Cells.HeadlessChecks.csproj --configuration Release --no-build -- --ecology-pilot "$directory" 42000 3 500
+          done
+          diff -r "$first" "$repeat"
+          test "$(wc -l < "$first/worlds.jsonl")" -eq 6
 
       - name: Verify comparison report conversion without Unity
         run: python3 -m unittest discover -s Tests/Headless -p 'test_membrane_comparison_report.py' -v

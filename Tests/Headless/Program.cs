@@ -28,6 +28,11 @@ internal static class Program
 
     private static void Main(string[] args)
     {
+        if (args.Length > 0 && args[0] == "--ecology-pilot")
+        {
+            EvolvingEcologyPilot.Run(args);
+            return;
+        }
         if (args.Length > 0 && args[0] == "--strategic-session")
         {
             if (args.Length != 3 || !int.TryParse(args[1], out int seed) ||
@@ -214,6 +219,7 @@ internal static class Program
             Console.WriteLine("Experiment 001 pilot exported: "+count+" paired seeds to "+args[1]);
             return;
         }
+        passed += EvolvingEcologyPilot.Check();
         CellMachineChecks.Run();
         Check(Cells.Automata.CellFieldV01.Trace(12)==Cells.Automata.CellFieldV01.Trace(12),"spatial field deterministic replay");
         Console.WriteLine("cells: headless research verification (Unity-independent)");

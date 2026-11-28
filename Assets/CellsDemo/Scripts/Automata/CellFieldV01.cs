@@ -13,6 +13,29 @@ namespace Cells.Automata
             public double X,Y,Energy=2,Internal,Integrity=.85;
             public Cell(int id,double x,double y){Id=id;X=x;Y=y;}
         }
+        // Synchronous pairwise transfers with no-flux walls.
+        internal static void Diffuse(double[,] field, double[,] next, double rate)
+        {
+            Array.Copy(field, next, field.Length);
+            int width = field.GetLength(0), height = field.GetLength(1);
+            for (int x = 0; x < width; x++)
+            for (int y = 0; y < height; y++)
+            {
+                if (x + 1 < width)
+                {
+                    double flux = rate * (field[x, y] - field[x + 1, y]);
+                    next[x, y] -= flux;
+                    next[x + 1, y] += flux;
+                }
+                if (y + 1 < height)
+                {
+                    double flux = rate * (field[x, y] - field[x, y + 1]);
+                    next[x, y] -= flux;
+                    next[x, y + 1] += flux;
+                }
+            }
+        }
+
         public static string Trace(int ticks=120)
         {
             if(ticks<1||ticks>10000)throw new ArgumentOutOfRangeException(nameof(ticks));
@@ -25,14 +48,9 @@ namespace Cells.Automata
             string F(double d)=>d.ToString("0.000000",CultureInfo.InvariantCulture);
             for(int t=0;t<ticks;t++)
             {
-                // Diffusion via conservative simultaneous transfers with no-flux walls.
-                var next=(double[,])field.Clone();
-                for(int x=0;x<size;x++)for(int y=0;y<size;y++)
-                {
-                    if(x+1<size){double flux=.08*(field[x,y]-field[x+1,y]);next[x,y]-=flux;next[x+1,y]+=flux;}
-                    if(y+1<size){double flux=.08*(field[x,y]-field[x,y+1]);next[x,y]-=flux;next[x,y+1]+=flux;}
-                }
-                field=next;
+                var next = new double[size, size];
+                Diffuse(field, next, .08);
+                field = next;
                 foreach(var c in cells)
                 {
                     int ix=Math.Min(size-1,(int)(c.X*size)),iy=Math.Min(size-1,(int)(c.Y*size));
@@ -48,7 +66,8 @@ namespace Cells.Automata
                     field[ix,iy]-=uptake;c.Internal+=uptake;c.Energy-=uptake*.03;
                     double catabolized=Math.Min(.07,c.Internal);c.Internal-=catabolized;
                     c.Energy+=catabolized*.7;
-                    double byproduct=catabolized*.3;waste+=byproduct;
+                    // Energy yield does not remove matter from the material ledger.
+                    waste += catabolized;
                     double total=c.Internal+waste;
                     foreach(var z in cells)if(z!=c)total+=z.Internal;
                     for(int x=0;x<size;x++)for(int y=0;y<size;y++)total+=field[x,y];
